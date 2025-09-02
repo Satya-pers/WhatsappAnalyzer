@@ -3,7 +3,7 @@ import pandas as pd
 from datetime import datetime
 
 def preprocess(data):
-    pattern = r'\d{1,2}/\d{1,2}/\d{2},\s\d{1,2}:\d{2}\u202f[ap]m\s-\s'
+    pattern = r'\d{1,2}/\d{1,2}/\d{2},\s\d{1,2}:\d{2}(?:\u202f|\s)[ap]m\s-\s'
     
     messages = re.split(pattern, data)[1:]
     dates = re.findall(pattern, data)
@@ -37,12 +37,12 @@ def preprocess(data):
     df['message'] = pd.Series(clean_messages).str.strip()
 
    
-    df['only_date'] = df['date'].dt.date
+    df['dates'] = df['date'].dt.date
     df['year'] = df['date'].dt.year
     df['month_num'] = df['date'].dt.month
     df['month'] = df['date'].dt.month_name()
     df['day'] = df['date'].dt.day
-    df['day_name'] = df['date'].dt.day_name()
+    df['dayname'] = df['date'].dt.day_name()
     df['hour'] = df['date'].dt.hour
     df['minute'] = df['date'].dt.minute
     df['period'] = df['hour'].apply(lambda x: f"{x}-{x+1}" if x != 23 else "23-00")
